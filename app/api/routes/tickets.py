@@ -37,7 +37,7 @@ def v1_create_ticket():
     )
     return jsonify({
         'ticket_id': ticket_id
-    })
+    }), 201
 
 
 @tickets_api.route('/tickets/<id>', methods=['GET'])

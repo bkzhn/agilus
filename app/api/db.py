@@ -20,6 +20,7 @@ class Database:
                 autocommit=False,
                 autoflush=False,
                 bind=self.engine,
+                expire_on_commit=False,
             )
         )
 

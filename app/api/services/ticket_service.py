@@ -31,7 +31,7 @@ class TicketService(BaseService):
             except NoResultFound:
                 raise Exception('Ticket does not exist')
 
-    def create_ticket(self, data: CreateTicket):
+    def create_ticket(self, data: CreateTicket) -> int:
         """Create new ticket."""
         with self.session() as session:
             ticket = Ticket(
@@ -44,6 +44,7 @@ class TicketService(BaseService):
             )
             session.add(ticket)
             session.commit()
+            return ticket.id
 
 
     def delete_ticket_by_id(self, id):
