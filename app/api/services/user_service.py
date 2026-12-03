@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 
 from api.models.orm.users import User
 from api.services.base_service import BaseService
+from api.exceptions.base import NotFoundError as AgilusNotFound
 
 
 class UserService(BaseService):
@@ -27,4 +28,5 @@ class UserService(BaseService):
                     .one()
                 )
             except NoResultFound:
-                raise Exception('User does not exist')
+                raise AgilusNotFound()
+

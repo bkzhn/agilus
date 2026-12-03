@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 from api.models.orm.tickets import Ticket, TicketStatus, TicketType
 from api.models.pydantic.tickets import CreateTicket, CreateTicketType, CreateTicketStatus
 from api.services.base_service import BaseService
+from api.exceptions.base import NotFoundError as AgilusNotFoundError
 
 
 class TicketService(BaseService):
@@ -29,7 +30,7 @@ class TicketService(BaseService):
                     .one()
                 )
             except NoResultFound:
-                raise Exception('Ticket does not exist')
+                raise AgilusNotFoundError()
 
     def create_ticket(self, data: CreateTicket) -> int:
         """Create new ticket."""
@@ -76,7 +77,7 @@ class TicketService(BaseService):
                     .one()
                 )
             except NoResultFound:
-                raise Exception('Ticket status does not exist')
+                raise AgilusNotFoundError()
 
     def create_ticket_status(self, data: CreateTicketStatus):
         """Create new ticket status."""
@@ -136,4 +137,5 @@ class TicketService(BaseService):
                     .one()
                 )
             except NoResultFound:
-                raise Exception('Ticket type does not exist')
+                raise AgilusNotFoundError()
+
