@@ -1,9 +1,10 @@
 """Application"""
 
-from flask import Flask
+from flask import Flask, jsonify
 
 from api.container import Container
 from api.routes.v1 import v1_api
+from api.exceptions.base import NotFoundError as AgilusNotFoundError
 
 
 
@@ -37,3 +38,12 @@ def index():
 def healthcheck():
     """Healthcheck endpoint."""
     return 'OK'
+
+@app.errorhandler(AgilusNotFoundError)
+def handle_not_found_error(error: AgilusNotFoundError):
+    response = jsonify({
+        "message": "Resource Not Found",
+        "status_code": error.status_code
+    })
+    return response, error.status_code
+
