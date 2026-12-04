@@ -10,13 +10,13 @@ class BadRequestError(AgilusError):
     status_code = 400
     message = "Bad request"
 
-class ForbiddenError(AgilusError):
-    status_code = 401
-    message = "Forbidden"
-
 class UnauthorizedError(AgilusError):
-    status_code = 403
+    status_code = 401
     message = "Unauthorized"
+
+class ForbiddenError(AgilusError):
+    status_code = 403
+    message = "Forbidden"
 
 class NotFoundError(AgilusError):
     status_code = 404
