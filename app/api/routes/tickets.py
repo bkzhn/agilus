@@ -40,14 +40,14 @@ def v1_create_ticket():
     }), 201
 
 
-@tickets_api.route('/tickets/<id>', methods=['GET'])
+@tickets_api.route('/tickets/<int:id>', methods=['GET'])
 def v1_ticket(id):
     """Action returns a ticket by id."""
     ticket = app.container.ticket_service.get_ticket_by_id(id)
     return jsonify(ticket.serialize)
 
 
-@tickets_api.route('/tickets/<id>', methods=['DELETE'])
+@tickets_api.route('/tickets/<int:id>', methods=['DELETE'])
 def v1_delete_ticket(id):
     """Action deletes ticket by ID."""
     is_deleted = app.container.ticket_service.delete_ticket_by_id(id)
@@ -79,14 +79,14 @@ def v1_create_ticket_type():
     })
 
 
-@tickets_api.route('/ticket-types/<id>', methods=['GET'])
+@tickets_api.route('/ticket-types/<int:id>', methods=['GET'])
 def v1_ticket_type(id):
     """Action returns a ticket type by id."""
     ticket_type = app.container.ticket_service.get_ticket_type_by_id(id)
     return jsonify(ticket_type.serialize)
 
 
-@tickets_api.route('/ticket-types/<id>', methods=['DELETE'])
+@tickets_api.route('/ticket-types/<int:id>', methods=['DELETE'])
 def v1_delete_ticket_type(id):
     """Action deletes ticket type by id."""
     is_deleted = app.container.ticket_service.delete_ticket_type_by_id(id)
@@ -117,14 +117,14 @@ def v1_create_ticket_status():
     })
 
 
-@tickets_api.route('/ticket-statuses/<id>', methods=['GET'])
+@tickets_api.route('/ticket-statuses/<int:id>', methods=['GET'])
 def v1_ticket_status(id):
     """Action returns a ticket status by id."""
     ticket_status = app.container.ticket_service.get_ticket_status_by_id(id)
     return jsonify(ticket_status.serialize)
 
 
-@tickets_api.route('/ticket-statuses/<id>', methods=['DELETE'])
+@tickets_api.route('/ticket-statuses/<int:id>', methods=['DELETE'])
 def v1_delete_ticket_status(id):
     """Action deletes ticket status by ID."""
     is_deleted = app.container.ticket_service.delete_ticket_status_by_id(id)

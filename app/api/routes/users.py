@@ -18,7 +18,7 @@ def v1_users():
     })
 
 
-@users_api.route('/users/<id>')
+@users_api.route('/users/<int:id>')
 def v1_user(id):
     """Action returns a user by id."""
     user = app.container.user_service.get_user_by_id(id)
