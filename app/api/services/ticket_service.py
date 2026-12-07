@@ -4,11 +4,10 @@ from sqlalchemy.orm import Session
 
 from api.models.orm.tickets import Ticket, TicketStatus, TicketType
 from api.models.pydantic.tickets import CreateTicket, CreateTicketType, CreateTicketStatus
-from api.services.base_service import BaseService
 from api.exceptions.base import NotFoundError as AgilusNotFoundError
 
 
-class TicketService(BaseService):
+class TicketService:
     """Ticket Service."""
 
     def __init__(self, session: Session):
