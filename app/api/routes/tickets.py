@@ -76,7 +76,7 @@ def v1_create_ticket_type():
     ticket_type_id = app.container.ticket_service.create_ticket_type(data=ticket_type_data)
     return jsonify({
         'ticket_type_id': ticket_type_id
-    })
+    }), 201
 
 
 @tickets_api.route('/ticket-types/<int:id>', methods=['GET'])
@@ -114,7 +114,7 @@ def v1_create_ticket_status():
     ticket_status_id = app.container.ticket_service.create_ticket_status(data=ticket_status_data)
     return jsonify({
         'ticket_status_id': ticket_status_id
-    })
+    }), 201
 
 
 @tickets_api.route('/ticket-statuses/<int:id>', methods=['GET'])
